@@ -1,0 +1,378 @@
+/* GRAZIE — coming soon · v1.1 (Landing Page 9)
+   Built from Figma frame "Landing Page 5" (1440px wide).
+   Desktop/tablet scale from the 1440 design with --u (1 design px).
+   Phones (<=700px) get their own layout. */
+
+@font-face {
+  font-family: "Akzidenz Extended";
+  src: url("fonts/AkzidenzGrotesk-BoldExtended.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --u: calc(100vw / 1440);
+  --blue: #2f378c;
+  --cream: #eddace;
+  --red-deep: #821718;
+  --red: #c8342f;
+  --display: "Akzidenz Extended", "Archivo Black", "Arial Black", sans-serif;
+  --din: "DIN Condensed", "DINCondensed-Bold", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: #111; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: #111;               /* not blue: this shows when Safari over-scrolls */
+  overflow-x: hidden;
+  color: var(--cream);
+  font-family: var(--din);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; }
+a { color: inherit; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- SCROLL STRUCTURE ----------
+   1. Hero scrolls normally.
+   2. Red section scrolls in, then pins (sticky) while the words move.
+      --pin sets how much scrolling it stays pinned for.
+   3. When the pin ends the red section slides up and the blue footer,
+      which sits underneath it, is revealed. */
+:root { --pin: 100svh; }
+.hero { position: relative; z-index: 2; height: 100vh; height: 100svh; }
+.menu-wrap { position: relative; z-index: 2; height: calc(100vh + var(--pin)); height: calc(100svh + var(--pin)); }
+.menu {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+}
+.footer {
+  position: sticky; bottom: 0; z-index: 1;
+}
+
+/* ---------- 1. HERO ---------- */
+.hero {
+  overflow: hidden;
+  background: #111;
+}
+.hero-photo {
+  position: absolute; inset: 0;
+  background: url("assets/hero-garden.webp") center / cover no-repeat;
+  animation: panelIn 1.4s var(--ease-out) both;
+}
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .4); }
+
+.headline {
+  position: absolute;
+  left: 50%;
+  top: calc(-20 * var(--u));
+  width: calc(1233 * var(--u));
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: calc(100 * var(--u));
+  line-height: calc(100 * var(--u));
+  text-align: center;
+  color: #f8e6da;
+  z-index: 1;
+}
+.headline .line { display: block; overflow: hidden; }
+.headline .line > span {
+  display: inline-block;
+  animation: lineUp 1.1s var(--ease-out) both;
+}
+.headline .line > span { animation-delay: var(--d, 0s); }
+.headline .line.m { display: none; }
+
+.stamp {
+  position: absolute;
+  z-index: 2;
+  width: calc(146.47 * var(--u));
+  left: calc(50% + 110.39 * var(--u));
+  top: calc(177.15 * var(--u));
+  transform: translate(-50%, -50%) rotate(var(--spin, 0deg));
+  will-change: transform;
+}
+.stamp img {
+  width: 100%;
+  height: auto;
+  transform: rotate(-5.04deg);
+  animation: stampIn .7s cubic-bezier(.3, 1.5, .5, 1) .95s both;
+}
+.address {
+  position: absolute;
+  z-index: 1;
+  width: calc(257.81 * var(--u));
+  height: auto;
+  left: calc(50% + 5 * var(--u));      /* puts the star exactly on the centre line */
+  bottom: calc(62.4 * var(--u));
+  transform: translateX(-50%);
+  animation: fadeUp 1s var(--ease-out) 1.3s both;
+}
+
+@keyframes panelIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lineUp { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes fadeUp { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes stampIn {
+  0%   { opacity: 0; transform: rotate(-24deg) scale(1.9); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: rotate(-5.04deg) scale(1); }
+}
+
+/* ---------- 2. MENU TICKER (motion reference) ---------- */
+.menu {
+  --fs: calc(46.586 * var(--u));   /* JS refines this so the longest item always fits */
+  --lh: calc(var(--fs) * 1.0958);   /* 51.047px at 1440 */
+  --slot: 24.06%;                    /* where the highlighted word sits (as in Figma) */
+  background: var(--red-deep);
+  overflow: hidden;
+}
+.menu-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  left: calc(-.43 * var(--u)); right: 0;
+  top: calc(var(--slot) - var(--lh) / 2);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--fs);
+  line-height: var(--lh);
+  text-align: center;
+  color: var(--red);
+  will-change: transform;
+}
+.menu-track.is-moving { transition: transform .3s cubic-bezier(.76, 0, .24, 1); }
+.menu-track li {
+  height: var(--lh);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .2s ease .08s;
+}
+.menu-track li:hover { color: #e0574f; }
+.menu-track li.is-active { color: var(--cream); }
+
+.menu-photo {
+  position: absolute;
+  z-index: 1;
+  left: calc(50% + .25 * var(--u));
+  top: 50%;
+  width: calc(184.5 * var(--u));
+  height: calc(246 * var(--u));
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* ---------- 3. FOOTER (559px tall in Figma) ---------- */
+.footer {
+  background: var(--blue);
+  padding: 160px 20px 152.7px;   /* ~682px tall, spacing as in the reference screenshot */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-weight: 600;
+}
+.logo { width: 132.18px; height: auto; position: relative; left: .1px; }   /* enlarged per client */
+
+/* Address block centred; phone and Instagram sit 9px either side of it */
+.contact {
+  position: relative;
+  margin-top: 46.2px;            /* logo-to-coordinates gap as in 01 */
+  font-size: 12.978px;
+  letter-spacing: .6489px;
+}
+.phone, .insta {
+  position: absolute;
+  top: 12.2px;
+  white-space: nowrap;
+  text-underline-offset: 2px;
+}
+.phone { right: calc(50% + 140px); }   /* phone / Instagram gaps as in 01 */
+.insta { right: calc(50% - 195px); }
+.mail {
+  display: block;
+  margin-top: 10.9px;             /* ~19px gap below the address, same as the phone/Instagram gaps */
+  font-size: 12.978px;
+  letter-spacing: .6489px;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.mail-link:hover { opacity: .7; }
+.mail-text { display: none; text-decoration: underline; cursor: text; -webkit-user-select: text; user-select: text; }   /* phones: plain text to copy */
+.mail:focus-visible { outline: 1px solid var(--cream); outline-offset: 3px; }
+.coords {
+  margin: 0;
+  font-size: 17.844px;
+  line-height: 20px;
+  letter-spacing: .8922px;
+  white-space: nowrap;
+}
+.phone:hover, .insta:hover { opacity: .7; }
+
+.curious {
+  margin: 35.4px 0 0;
+  font-size: 17.844px;
+  letter-spacing: .8922px;
+}
+
+.signup {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 314px;
+  max-width: 100%;
+  margin-top: 34px;
+  border-bottom: 0.82px solid rgba(237, 218, 206, .5);   /* Figma: cream line at 50% */
+}
+.signup input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 6px 0 4px;
+  color: var(--cream);
+  caret-color: var(--cream);   /* typing cursor matches the text on every device */
+  font: inherit;
+  font-size: 12.978px;
+  letter-spacing: .4px;
+  border-radius: 0;
+}
+.signup input::placeholder { color: rgba(237, 218, 206, .5); }
+.signup input:focus { outline: none; }
+.signup:focus-within { border-bottom-color: #fff; }
+.signup button {
+  background: none;
+  border: 0;
+  padding: 6px 0 4px 12px;
+  color: var(--cream);
+  font: inherit;
+  font-size: 12.978px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.signup button:hover { opacity: .7; }
+.signup button:focus-visible, .phone:focus-visible, .insta:focus-visible {
+  outline: 1px solid var(--cream); outline-offset: 3px;
+}
+.signup-msg {
+  position: absolute;
+  left: 0; right: 0; top: calc(100% + 10px);
+  margin: 0;
+  font-size: 12.978px;
+  letter-spacing: .6px;
+}
+.signup.is-done input, .signup.is-done button { visibility: hidden; }
+.signup.is-done { border-bottom-color: transparent; }
+.signup.is-done .signup-msg { top: 4px; font-size: 15px; }
+
+.signoff { width: 116px; height: auto; margin-top: 38.4px; }
+
+/* Footer pieces rise in when scrolled into view */
+.js .reveal { opacity: 0; translate: 0 16px; transition: opacity .9s var(--ease-out), translate .9s var(--ease-out); }
+.js .reveal.is-in { opacity: 1; translate: 0 0; }
+.reveal:nth-child(2) { transition-delay: .08s; }
+.reveal:nth-child(3) { transition-delay: .16s; }
+.reveal:nth-child(4) { transition-delay: .24s; }
+.reveal:nth-child(5) { transition-delay: .32s; }
+
+/* ---------- PHONES ---------- */
+/* ===== Tablet, portrait (iPads) — exact values from the Figma frame "iPad Pro 11" - 1" (104:241, 834px wide).
+   Sizes are in vw (1vw = 8.34px on that iPad) so they scale with the tablet.
+   Hero and red section fill the screen; the blue section is its own height, like desktop. ===== */
+@media (min-width: 701px) and (max-width: 1199px) and (orientation: portrait) {
+  /* Hero */
+  .hero-photo { background-image: url("assets/hero-garden-hq.webp"); background-position: 36.86% 50%; }
+  .headline { top: -1.439vw; width: 98.98vw; font-size: 8.0277vw; line-height: 8.0277vw; }
+  .stamp { width: 11.758vw; left: calc(50% + 8.792vw); top: 15.341vw; }
+  .address { width: 30.096vw; left: calc(50% + .66vw); bottom: 7.875vw; }
+
+  /* Red section */
+  .menu-track { left: 0; }
+  .menu-photo { left: 50%; width: 27.175vw; height: 36.234vw; }
+
+  /* Blue section */
+  .footer { padding: 17.266vw 20px 18.558vw; }
+  .logo { width: 13.583vw; left: 0; }
+  .contact { margin-top: 4.75vw; font-size: 1.3336vw; letter-spacing: .05em; }
+  .coords { font-size: 1.8337vw; line-height: 2.055vw; letter-spacing: .05em; }
+  .phone, .insta { top: 1.254vw; font-size: 1.3336vw; line-height: 1.5588vw; letter-spacing: .05em; }
+  .phone { right: calc(50% + 14.149vw); }
+  .insta { right: calc(50% - 20.054vw); }
+  .mail { margin-top: 1.175vw; font-size: 1.3336vw; line-height: 1.5588vw; letter-spacing: .05em; }
+  .curious { margin-top: 3.477vw; font-size: 1.8337vw; line-height: 2.158vw; letter-spacing: .05em; }
+  .signup { width: 32.305vw; margin-top: 4.077vw; border-bottom-width: .7px; }
+  .signup input, .signup button { height: 1.5588vw; line-height: 1.5588vw; padding: 0 0 .441vw; letter-spacing: 0; box-sizing: content-box; }
+  .signup input { font-size: 16px; }                    /* 16px stops iPads zooming into the field */
+  .signup input::placeholder { font-size: 1.3336vw; }   /* 11.12px, as designed */
+  .signup button { font-size: 1.3336vw; padding-left: 12px; }
+  .signoff { width: 11.92vw; margin-top: 3.773vw; }
+}
+
+@media (max-width: 700px) {
+  /* ---------- PHONES — exact values from the Figma frame "iPhone 16 - 2" (393px wide).
+     Every size is in vw (1vw = 3.93px on that phone) so it scales with the phone. ---------- */
+  .hero-photo::after { background: rgba(0, 0, 0, .3); }          /* 30% black fill on phones */
+  .hero-photo::after { background: rgba(0, 0, 0, .2); }          /* 20% black fill on phones */
+
+  .headline {
+    width: 100%;
+    top: -2.545vw;                      /* -10px */
+    font-size: 13.105vw;                /* 51.505px */
+    line-height: 13.105vw;
+  }
+  .headline .line.d { display: none; }
+  .headline .line.m { display: block; white-space: nowrap; }
+  .stamp { width: 32.09vw; left: calc(50% + 11.83vw); top: 69.78vw; }   /* 126.1px seal */
+  .address { width: 65.9vw; left: calc(50% + 1.27vw); bottom: 14.05vw; } /* 259px, star on the centre line */
+
+  /* red section: full screen; words 32.728px / 35.862px leading (set in script) */
+  .menu { --slot: 24.46%; }
+  .menu-photo { width: 34.48vw; height: 45.97vw; left: 50%; top: 50%; }   /* 135.5 x 180.7 */
+
+  /* footer: full screen, the block centred in it, one 269.6px column */
+  .footer { min-height: 100vh; min-height: 100svh; padding: 40px 0; justify-content: center; }
+  .logo { width: 28.82vw; left: 0; }                                /* 113.3px */
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 68.59vw;                                                 /* 269.6px column */
+    margin-top: 9.336vw;
+    left: 0;
+    letter-spacing: .05em;
+  }
+  .coords { grid-column: 1 / -1; grid-row: 1; margin: 0; left: 0;
+            font-size: 4.92vw; line-height: 5.515vw; letter-spacing: .05em; }   /* 19.34px */
+  .mail-link { display: none; }
+  .mail-text { display: block; }
+  .mail { grid-column: 1 / -1; grid-row: 2; justify-self: center; text-align: center;
+          margin: 4.573vw 0 0; font-size: 2.968vw; line-height: 1.264; letter-spacing: .05em; }   /* 11.66px */
+  .phone, .insta { position: static; grid-row: 3; margin: 0;
+                   font-size: 2.968vw; line-height: 1.264; letter-spacing: .05em; }
+  .phone { grid-column: 1; justify-self: start; }
+  .insta { grid-column: 2; justify-self: end; }
+  .curious { left: 0; margin-top: 10.117vw; font-size: 4.49vw; line-height: 1.264; letter-spacing: .05em; }   /* 17.65px */
+  .signup { left: 0; width: 68.59vw; margin-top: 10.4vw; border-bottom-width: .8px; }
+  .signup input, .signup button { height: 4.128vw; line-height: 4.128vw; padding: 0 0 .677vw; letter-spacing: 0; }
+  .signup input { font-size: 16px; }                    /* 16px stops iPhones zooming into the field */
+  .signup input::placeholder { font-size: 3.266vw; }    /* 12.83px, as designed */
+  .signup button { font-size: 3.266vw; padding-left: 12px; box-sizing: content-box; }
+  .signoff { left: 0; width: 29.19vw; margin-top: 10.4vw; }         /* 114.7px */
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; translate: 0 0; }
+
+}

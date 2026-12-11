@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="format-detection" content="email=no, telephone=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grazie — Sea Point, Cape Town</title>
+  <meta name="description" content="Grazie. Coffee, breakfast, focaccia, sandwiches and more. 19 Kloof Road, Sea Point, Cape Town. Coming soon.">
+  <meta name="theme-color" content="#2f378c">
+  <link rel="preload" href="fonts/AkzidenzGrotesk-BoldExtended.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fallback for DIN Condensed on devices that don't have it installed -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261211g">
+</head>
+<body>
+
+  <!-- 1. HERO -->
+  <header class="hero" id="top">
+    <div class="hero-photo" aria-hidden="true"></div>
+
+    <h1 class="headline" aria-label="You didn't know you needed this. Now you do.">
+      <!-- desktop / tablet: three lines -->
+      <span class="line d" aria-hidden="true"><span>YOU DIDN’T KNOW</span></span>
+      <span class="line d" aria-hidden="true"><span style="--d:.12s">YOU NEEDED THIS.</span></span>
+      <span class="line d" aria-hidden="true"><span style="--d:.24s">NOW YOU DO.</span></span>
+      <!-- phone: five lines -->
+      <span class="line m" aria-hidden="true"><span>YOU DIDN’T</span></span>
+      <span class="line m" aria-hidden="true"><span style="--d:.08s">KNOW YOU</span></span>
+      <span class="line m" aria-hidden="true"><span style="--d:.16s">NEEDED</span></span>
+      <span class="line m" aria-hidden="true"><span style="--d:.24s">THIS. NOW</span></span>
+      <span class="line m" aria-hidden="true"><span style="--d:.32s">YOU DO.</span></span>
+    </h1>
+
+    <div class="stamp" id="stamp">
+      <img src="assets/wax-stamp.webp" alt="Grazie wax seal" width="420" height="392">
+    </div>
+
+    <img class="address" src="assets/address.svg" alt="Sea Point, Cape Town — 19 Kloof Road" width="258" height="49">
+  </header>
+
+  <!-- 2. MENU TICKER -->
+  <!-- The red section scrolls in, pins while the words move, then slides up to reveal the footer -->
+  <div class="menu-wrap">
+  <section class="menu" aria-label="What we serve">
+    <ul class="menu-track" id="menuTrack"></ul>
+    <img class="menu-photo" src="assets/menu-photo.webp" alt="" width="600" height="900" loading="lazy">
+    <p class="sr-only">Coffee, breakfast, focaccia, sandwiches, loaded sandos, mortadella, stracciatella, pesto focaccia, ciabatta, pizza, rotisserie chicken, schnitzel, milk, eggs, extra virgin olive oil, wine, juices, smoothies, flowers.</p>
+  </section>
+  </div>
+
+  <!-- 3. FOOTER / SIGN-UP -->
+  <footer class="footer">
+    <img class="logo reveal" src="assets/logo.svg" alt="Grazie" width="71" height="37">
+
+    <div class="contact reveal">
+      <a class="phone" href="tel:000000000">T. 000 000 000</a>
+      <p class="coords">
+        33°55'08.0"S 18°23'14.8"E<br>
+        19 KLOOF ROAD, SEA POINT, CAPE TOWN
+      </p>
+      <a class="insta" href="https://www.instagram.com/graziecapetown/" target="_blank" rel="noopener">INSTAGRAM</a>
+      <a class="mail mail-link" href="mailto:ciao@grazie.co.za" target="_blank" rel="noopener">CIAO@GRAZIE.CO.ZA</a>
+      <span class="mail mail-text">CIAO@GRAZIE.CO.ZA</span>
+    </div>
+
+    <p class="curious reveal">A LITTLE CURIOUS? WE LIKE THAT.</p>
+
+    <form class="signup reveal" id="signup" novalidate>
+      <label class="sr-only" for="email">Email address</label>
+      <input id="email" name="email" type="email" placeholder="EMAIL ADDRESS" autocomplete="email" required>
+      <button type="submit">SUBMIT</button>
+      <p class="signup-msg" id="signupMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <img class="signoff reveal" src="assets/its-a-pleasure.svg" alt="It's a pleasure" width="116" height="33">
+  </footer>
+
+  <script src="script.js?v=20261211g"></script>
+</body>
+</html>
