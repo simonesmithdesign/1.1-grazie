@@ -126,32 +126,69 @@
   }, { threshold: 0.2 });
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-  /* ---------- Newsletter sign-up ----------
-     Not connected yet. When the client picks a provider (Mailchimp, Klaviyo, Kit…),
-     put its form endpoint in NEWSLETTER_URL and the form will post to it. */
-  const NEWSLETTER_URL = '';
+  /* ---------- Newsletter sign-up → Mailchimp ----------
+     Audience form "Grazie – Coming Soon Page". Uses Mailchimp's JSONP endpoint so the
+     visitor stays on the page and we get Mailchimp's real answer back. */
+  const MC = {
+    url: 'https://nonamehg.us20.list-manage.com/subscribe/post-json',
+    u: '28a80163cf4d725391c1ba1c0',
+    id: '846aa0480d',
+    f_id: '00870ae0f0',
+    honeypot: 'b_28a80163cf4d725391c1ba1c0_846aa0480d'
+  };
   const form = document.getElementById('signup');
   const input = document.getElementById('email');
   const msg = document.getElementById('signupMsg');
+  let sending = false;
+
+  function mailchimp(email) {
+    return new Promise((resolve, reject) => {
+      const cb = 'grazieMC' + Date.now();
+      const q = new URLSearchParams({ u: MC.u, id: MC.id, f_id: MC.f_id, EMAIL: email, [MC.honeypot]: '', c: cb });
+      const s = document.createElement('script');
+      const done = () => { delete window[cb]; s.remove(); clearTimeout(t); };
+      const t = setTimeout(() => { done(); reject(new Error('timeout')); }, 12000);
+      window[cb] = data => { done(); resolve(data); };
+      s.onerror = () => { done(); reject(new Error('blocked')); };
+      s.src = MC.url + '?' + q.toString();
+      document.body.appendChild(s);
+    });
+  }
+
+  function finish(text) {
+    form.classList.add('is-done');
+    msg.textContent = text;
+  }
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sending || form.classList.contains('is-done')) return;
     const email = input.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       msg.textContent = 'PLEASE ENTER A VALID EMAIL ADDRESS.';
       input.focus();
       return;
     }
-    if (NEWSLETTER_URL) {
-      try {
-        await fetch(NEWSLETTER_URL, { method: 'POST', mode: 'no-cors', body: new FormData(form) });
-      } catch (err) {
-        msg.textContent = 'SOMETHING WENT WRONG. PLEASE TRY AGAIN.';
-        return;
+    sending = true;
+    msg.textContent = 'ONE MOMENT…';
+    try {
+      const res = await mailchimp(email);
+      const text = String(res && res.msg || '').toLowerCase();
+      if (res && res.result === 'success') {
+        // With double opt-in switched on, Mailchimp asks the subscriber to confirm by email.
+        finish(text.includes('confirm') ? 'GRAZIE. CHECK YOUR INBOX TO CONFIRM.' : 'GRAZIE. YOU’RE ON THE LIST.');
+      } else if (text.includes('already subscribed')) {
+        finish('GRAZIE. YOU’RE ALREADY ON THE LIST.');
+      } else if (text.includes('too many')) {
+        msg.textContent = 'TOO MANY ATTEMPTS. PLEASE TRY AGAIN LATER.';
+      } else {
+        msg.textContent = 'PLEASE ENTER A VALID EMAIL ADDRESS.';
+        input.focus();
       }
+    } catch (err) {
+      msg.textContent = 'SOMETHING WENT WRONG. PLEASE TRY AGAIN.';
     }
-    form.classList.add('is-done');
-    msg.textContent = 'GRAZIE. YOU’RE ON THE LIST.';
+    sending = false;
   });
   input.addEventListener('input', () => { if (!form.classList.contains('is-done')) msg.textContent = ''; });
 }
