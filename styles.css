@@ -23,10 +23,15 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: #111; overflow-x: hidden; }
+/* Page background: dark at the top, Grazie blue at the bottom, so anything showing past the
+   footer (Safari's bottom bar area, bounce at the end of the page) is blue, while the top stays dark. */
+html {
+  -webkit-text-size-adjust: 100%; overflow-x: hidden;
+  background: #2f378c linear-gradient(to bottom, #111 50%, #2f378c 50%) no-repeat fixed;
+}
 body {
   margin: 0;
-  background: #111;               /* not blue: this shows when Safari over-scrolls */
+  background: transparent;
   overflow-x: hidden;
   color: var(--cream);
   font-family: var(--din);

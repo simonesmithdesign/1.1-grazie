@@ -7,6 +7,19 @@
   const setUnit = () => document.documentElement.style.setProperty('--u', (document.documentElement.clientWidth / 1440) + 'px');
   setUnit();
   addEventListener('resize', setUnit);
+
+  /* Hero photo: keep the man on the bench (head to feet) centred on every screen.
+     In the 2000×1334 photo his body runs from about x=530 to x=1230, centre at 44%. */
+  const heroPhoto = document.querySelector('.hero-photo');
+  const placeHero = () => {
+    const W = heroPhoto.clientWidth, H = heroPhoto.clientHeight;
+    const k = Math.max(W / 2000, H / 1334, W / 1760), iw = 2000 * k, ih = 1334 * k;
+    const x = Math.min(0, Math.max(W - iw, W / 2 - 0.44 * iw));
+    heroPhoto.style.backgroundSize = iw.toFixed(1) + 'px ' + ih.toFixed(1) + 'px';
+    heroPhoto.style.backgroundPosition = x.toFixed(1) + 'px ' + ((H - ih) / 2).toFixed(1) + 'px';
+  };
+  placeHero();
+  addEventListener('resize', placeHero);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Menu ticker ----------
