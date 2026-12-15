@@ -23,11 +23,12 @@
 }
 
 * { box-sizing: border-box; }
-/* Page background: dark at the top, Grazie blue at the bottom, so anything showing past the
-   footer (Safari's bottom bar area, bounce at the end of the page) is blue, while the top stays dark. */
+/* Page background = the browser's own default (white in light mode, black in dark mode).
+   Safari tints its top bar and scrollbar from this, so they stay the phone's default colours. */
 html {
   -webkit-text-size-adjust: 100%; overflow-x: hidden;
-  background: #2f378c linear-gradient(to bottom, #111 50%, #2f378c 50%) no-repeat fixed;
+  color-scheme: light dark;
+  background: Canvas;
 }
 body {
   margin: 0;
@@ -60,6 +61,7 @@ a { color: inherit; }
 }
 .footer {
   position: sticky; bottom: 0; z-index: 1;
+  box-shadow: 0 100vh 0 var(--blue);   /* blue continues below the footer: no gap above Safari's bottom bar */
 }
 
 /* ---------- 1. HERO ---------- */
