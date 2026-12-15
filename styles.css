@@ -40,7 +40,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img { display: block; }
-.top-tint { display: none; position: fixed; top: 0; left: 0; right: 0; height: 1px; background: Canvas; z-index: 100; pointer-events: none; }
 a { color: inherit; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -350,11 +349,8 @@ a { color: inherit; }
 
   /* footer: full screen, the block centred in it, one 269.6px column */
   .footer { min-height: 100vh; min-height: 100svh; padding: 40px 0; justify-content: center; }
-  /* Phones: Safari paints the strip below the page with the page background colour, so make it blue.
-     Safari also tints its top bar from that colour, unless a fixed bar sits at the very top of the
-     screen: the thin .top-tint bar below (browser default colour) keeps the top bar white / black. */
+  /* Phones: page background blue, so Safari's top bar and the strip below the footer are blue too. */
   html { background: var(--blue); }
-  .top-tint { display: block; }
   .logo { width: 28.82vw; left: 0; }                                /* 113.3px */
   .contact {
     display: grid;
